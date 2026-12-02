@@ -9,9 +9,6 @@ import com.pushuprpg.core.detect.PoseQuality
 import com.pushuprpg.core.detect.RepDetector
 import com.pushuprpg.core.detect.RepEvent
 import com.pushuprpg.core.detect.UserProfile
-import com.pushuprpg.core.run.TrackingDrops
-import com.pushuprpg.core.survival.CeilingSurvival
-import com.pushuprpg.core.survival.SurvivalEvent
 import kotlin.test.assertEquals
 import com.pushuprpg.core.trace.PoseTrace
 import com.pushuprpg.core.trace.TraceReplay
@@ -144,29 +141,6 @@ class RealTraceTest {
         ),
     )
 
-    /**
-     * From the head the tracker loses the body for a frame or two about once a second. Those blinks
-     * are what cat_session_finished reports for H2: each a drop after arming that the tracker
-     * recovered from within a frame or a few, and the last one — the recording ends on it — not
-     * recovered. The set is shorter than the tail a real run's end is left out by, so the tail is off.
-     */
-    @Test
-    fun `the tracker's blinks from the head are reported as short recovered drops`() {
-        for (stride in listOf(1, 2, 3)) {
-            val detector = DetectorFactory.create(ExerciseType.PUSHUP)
-            val tally = TrackingDrops(tailMs = 0)
-            for (frame in TraceReplay.frames(pushups.every(stride))) {
-                val tick = detector.onFrame(frame)
-                tally.onFrame(frame.timestampMs, tick.quality, tick.phase)
-            }
-            val s = tally.summary()
-            assertTrue(s.armed, "every $stride: the set never armed")
-            assertTrue(s.drops >= 8, "every $stride: ${s.drops} drops for a set that blinks about once a second")
-            assertEquals(s.drops - 1, s.recovered, "every $stride: $s")
-            assertTrue(s.lostMs < s.recovered * 250L, "every $stride: the blinks lasted ${s.lostMs} ms in all, $s")
-        }
-    }
-
     @Test
     fun `the tops of those pushups hold as a plank, though the camera never sees the legs`() {
         // From the head the ankles are behind the body — visibility 0.05-0.3 — and the plank used to
@@ -224,24 +198,6 @@ class RealTraceTest {
     fun `the movements marked validated are the ones recorded here`() {
         val recorded = setOf(ExerciseType.PUSHUP, ExerciseType.PULL_UP, ExerciseType.PLANK) + camera.map { it.type }
         assertEquals(recorded, Exercises.ALL.filter { it.validatedOnDevice }.map { it.type }.toSet())
-    }
-
-    /**
-     * A rep strikes at the 인정 line on its way down, so read at the strike every rep is about 70
-     * deep. Reps that went to the floor have to be paid as 깊게 by what they went on to reach — once
-     * a set with the chest on the floor was graded as barely deep enough.
-     */
-    @Test
-    fun `pushups with the chest on the floor are every one 깊게`() {
-        val detector = DetectorFactory.create(ExerciseType.PUSHUP)
-        val ceiling = CeilingSurvival.forExercise(ExerciseType.PUSHUP)
-        val events = TraceReplay.frames(load("pushup-head-camera.json.gz")).flatMap { frame ->
-            ceiling.onTick(detector.onFrame(frame))
-        }
-        // Counted as the session banks them: see CatSession.
-        val deep = events.count { it is SurvivalEvent.Deepened || (it is SurvivalEvent.Pushed && it.deep && !it.hold) }
-        assertEquals(5, ceiling.state().reps)
-        assertEquals(5, deep, "reps that went to the floor were not counted 깊게: $events")
     }
 
     @Test

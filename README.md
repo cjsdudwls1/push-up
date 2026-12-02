@@ -1,10 +1,12 @@
-# 고양이 지켜줘
+# 푸시업 랭킹
 
-An Android fitness game. The phone's camera watches you do pushups; every rep pushes up a ceiling
-that is coming down on a cat. Rest, and it keeps coming.
+An Android pushup counter with a shared ranking. The phone's camera counts your pushups; your best
+one set, your best ten sets and every pushup you have ever done go on a ranking against everyone
+else, and every player has a page with a trophy turning on it — gold and glittering for 1위.
 
-Korean-language, on-device, camera-based. Nothing you record ever leaves the phone. It was called
-푸쉬업 RPG until 2026-09-30, when the dungeons were taken out and the cat became the whole app.
+Korean-language, camera-based. The camera picture never leaves the phone: only a nickname and three
+numbers go to the ranking (`supabase/schema.sql`). It was 고양이 지켜줘, a cat-protecting game, until
+2026-12-02; that version is in git history before then.
 
 ---
 

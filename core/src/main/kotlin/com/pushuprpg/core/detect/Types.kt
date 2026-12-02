@@ -36,7 +36,7 @@ enum class DepthSource { PRIMARY, ELBOW_FALLBACK, NONE }
  *
  * Anything other than [OK] holds the counter: nothing counts while the tracker cannot see. What a
  * lost frame costs the run is the run's to decide, and it is never the user's fault — 고양이 gives a
- * life back rather than pausing (see [com.pushuprpg.core.survival.CatSession]).
+ * life back rather than pausing.
  */
 enum class PoseQuality {
     OK,

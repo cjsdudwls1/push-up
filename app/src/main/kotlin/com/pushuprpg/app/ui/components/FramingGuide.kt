@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import com.pushuprpg.app.ui.theme.Palette
+import com.pushuprpg.app.ui.theme.AppColors
 import com.pushuprpg.core.detect.ExerciseType
 
 /**
@@ -29,7 +29,7 @@ import com.pushuprpg.core.detect.ExerciseType
 @Composable
 fun FramingGuide(exercise: ExerciseType, modifier: Modifier = Modifier) {
     // Read here, not inside the draw lambda: the palette is theme-scoped.
-    val frameColor = Palette.Brand400
+    val frameColor = AppColors.Accent
     // No caption: the top of the screen is the HUD's, the bottom the placement line's, and that
     // line — spoken as well as shown — already says what to do. The frame and the ghost are the how.
     Canvas(modifier.fillMaxSize()) {

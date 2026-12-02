@@ -3,7 +3,6 @@ package com.pushuprpg.core
 import com.pushuprpg.core.detect.*
 import com.pushuprpg.core.fixtures.PoseFixtures
 import com.pushuprpg.core.pose.PoseLandmarks as Lm
-import com.pushuprpg.core.progression.Streak
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -32,25 +31,7 @@ class ExerciseDescriptorTest {
             val d = Exercises.of(type)
             assertEquals(type, d.config.exercise, "$type config disagrees with its descriptor")
             assertTrue(d.sessionVolumeScale > 0f, "$type moves the ceiling nowhere")
-            assertTrue(Streak.maintained(type, d.streakBar), "$type can never keep a streak")
-            assertTrue(!Streak.maintained(type, d.streakBar - 1), "$type streak bar is not a bar")
         }
-    }
-
-    @Test
-    fun `a streak kept across several movements adds each one's share of its own bar`() {
-        // One movement: exactly the single-movement rule, at every bar.
-        ExerciseType.entries.forEach { type ->
-            val bar = Exercises.of(type).streakBar
-            assertTrue(Streak.maintained(mapOf(type to bar)), "$type at its bar")
-            assertTrue(!Streak.maintained(mapOf(type to bar - 1)), "$type one short of its bar")
-        }
-        val pushBar = Exercises.of(ExerciseType.PUSHUP).streakBar
-        val squatBar = Exercises.of(ExerciseType.SQUAT).streakBar
-        // Half of each is a whole day; half of one alone is not.
-        assertTrue(Streak.maintained(mapOf(ExerciseType.PUSHUP to (pushBar + 1) / 2, ExerciseType.SQUAT to (squatBar + 1) / 2)))
-        assertTrue(!Streak.maintained(mapOf(ExerciseType.PUSHUP to pushBar / 2)))
-        assertTrue(!Streak.maintained(emptyMap()))
     }
 
     @Test

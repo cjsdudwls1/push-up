@@ -3,10 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- For AdMob. Google Analytics' own collection of the ID stays off below. -->
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- The shared ranking. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- The camera is required, but autofocus/flash are not: do not exclude devices that lack them. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
@@ -32,14 +30,6 @@
             android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
             android:value="true" />
 
-        <meta-data
-            android:name="google_analytics_adid_collection_enabled"
-            android:value="false" />
-
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${admobAppId}" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -51,17 +41,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- Hands the rendered share card to the chooser target. Not exported: access is granted
-             per-URI, per-share, and expires with the target's task. -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
 
     </application>
 

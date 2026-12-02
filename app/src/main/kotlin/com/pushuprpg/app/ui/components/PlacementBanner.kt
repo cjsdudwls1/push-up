@@ -8,7 +8,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import com.pushuprpg.app.ui.theme.PixelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,9 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pushuprpg.app.R
-import com.pushuprpg.app.ui.theme.LocalGameColors
-import com.pushuprpg.app.ui.theme.Palette
-import com.pushuprpg.app.ui.theme.Type
+import com.pushuprpg.app.ui.theme.AppColors
 import com.pushuprpg.core.detect.ExerciseType
 import com.pushuprpg.core.detect.Placement
 import com.pushuprpg.core.detect.PlacementAdvice
@@ -79,21 +78,21 @@ fun PlacementBanner(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .clip(PixelShape(18.dp))
-                .background(Palette.ScrimPanelHigh)
+                .clip(RoundedCornerShape(18.dp))
+                .background(AppColors.Scrim)
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         ) {
             Text(
                 text = lastLine,
-                style = Type.bodyL,
-                color = if (lastReady) LocalGameColors.current.accept else Palette.TextPrimary,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (lastReady) AppColors.Accent else AppColors.Text,
                 textAlign = TextAlign.Center,
             )
             lastDetail?.let {
                 Text(
                     text = it,
-                    style = Type.bodyM,
-                    color = Palette.TextSecondary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.TextDim,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -116,13 +115,7 @@ private fun placementRes(advice: PlacementAdvice, exercise: ExerciseType): Int =
     PlacementAdvice.HOLD_PHONE_STILL -> R.string.quality_unstable_camera
     PlacementAdvice.SETTLING -> R.string.quality_subject_switch
     PlacementAdvice.SLOW_DOWN -> R.string.quality_implausible_rate
-    PlacementAdvice.GET_IN_POSITION -> when (exercise) {
-        ExerciseType.PUSHUP -> R.string.placement_start_pushup
-        ExerciseType.PLANK -> R.string.placement_start_plank
-        ExerciseType.SQUAT -> R.string.placement_start_squat
-        ExerciseType.PULL_UP -> R.string.placement_start_pull_up
-        ExerciseType.DIP -> R.string.placement_start_dip
-    }
+    PlacementAdvice.GET_IN_POSITION -> R.string.placement_start_pushup
     PlacementAdvice.READY -> R.string.placement_ready
 }
 

@@ -119,7 +119,7 @@ data class ExerciseDescriptor(
     val validatedOnDevice: Boolean = false,
     /**
      * Reps of *this* movement that make up the same session as one pushup: what 고양이 지켜줘's
-     * ceiling converts a rep into (see [com.pushuprpg.core.survival.CeilingSurvival]).
+     * ceiling converts a rep into (no longer read).
      *
      * A session's worth, not one rep's effort. A pull-up is far harder than a pushup as one rep, but
      * a pull-up session is about three times shorter, not the effort ratio shorter, because a

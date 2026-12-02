@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.pushuprpg.app.ui.theme.LocalGameColors
 import com.pushuprpg.core.detect.RenderSkeleton
 import com.pushuprpg.core.pose.PoseLandmarks as Lm
 import kotlin.math.hypot
@@ -85,17 +84,16 @@ fun SkeletonOverlay(
     mirrored: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalGameColors.current
     val density = LocalDensity.current
 
     val stateColor = when {
-        depth >= deepEnter -> colors.deep
-        depth >= countEnter -> colors.accept
+        depth >= deepEnter -> DEEP
+        depth >= countEnter -> ACCEPT
         else -> {
             // Ramp continuously through the descent rather than switching at the line, so the user
             // can see the colour approaching the threshold and push a little further.
             val t = (depth / countEnter.coerceAtLeast(1f)).coerceIn(0f, 1f)
-            lerp(colors.idle, colors.accept, t * t)
+            lerp(IDLE, ACCEPT, t * t)
         }
     }
     val baseAlpha = (1f - 0.55f * (depth / 100f).coerceIn(0f, 1f)).coerceIn(0.45f, 1f)
@@ -201,3 +199,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawTaperedLimb(
     drawCircle(color, radius = h1, center = from, blendMode = blend)
     drawCircle(color, radius = h2, center = to, blendMode = blend)
 }
+
+private val IDLE = Color(0xFFFFFFFF)
+private val ACCEPT = Color(0xFF3DDC84)
+private val DEEP = Color(0xFF4FC3F7)
