@@ -51,6 +51,8 @@ launcher label under the icon is `너 푸시업 잘해?` (`app_name`) — a subt
 ## Pictures
 
 `docs/store-assets/icon-512.png` is written by `tools/pixel_icon.py` with the launcher icon. The
-feature graphic and the phone screenshots in `docs/store-assets/` are still the cat game's and must be
-replaced before the listing is updated: the pipeline that drew them was taken out with the cat.
+feature graphic and the six phone screenshots are drawn by `tools/store/render.sh` from
+`tools/store/index.html`: each screen is copied from the app's composables in dp, with its colours,
+strings and fonts, and the camera picture is a drawn room and body. Change a screen there when the app's
+screen changes.
 `.github/workflows/listing.yml` uploads whatever is there when it changes on the install branch.

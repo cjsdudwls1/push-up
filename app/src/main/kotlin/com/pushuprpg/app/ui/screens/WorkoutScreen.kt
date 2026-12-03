@@ -265,7 +265,8 @@ fun WorkoutScreen(
             visible = banner != null,
             enter = slideInVertically { -it } + fadeIn(),
             exit = slideOutVertically { -it } + fadeOut(),
-            modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 64.dp),
+            // Under the count and the chase line, so it never hides the number.
+            modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 290.dp),
         ) {
             var last by remember { mutableStateOf("") }
             banner?.let { last = it }

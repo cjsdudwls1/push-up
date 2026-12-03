@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>store pictures</title>
+<!--
+  The Play listing's pictures: six phone screenshots (?shot=1..6, 1080x1920) and the feature graphic
+  (?shot=feature, 1024x500). Each screen is drawn after the app's own composables, in dp at 2x, with
+  the app's colours, strings and fonts; the camera picture is a drawn room and body, not a photo.
+  render.sh fetches the fonts and writes the PNGs into docs/store-assets.
+-->
+<link rel="stylesheet" href="fonts/noto/400.css">
+<link rel="stylesheet" href="fonts/noto/700.css">
+<link rel="stylesheet" href="fonts/noto/900.css">
+<style>
+@font-face { font-family: Galmuri; src: url(fonts/Galmuri11-Bold.woff2); }
+:root {
+  --bg:#0B0B0F; --surface:#17171D; --high:#22222A; --accent:#3DDC84; --on:#07130C; --text:#F2F2F5;
+  --dim:#9A9AA6; --gold:#FFC83D; --silver:#D6DCE4; --bronze:#E09A62; --hot:#FF3D3D; --hype:#FFE14D;
+}
+* { box-sizing:border-box; margin:0; padding:0 }
+html, body { background:#000; }
+body { font-family:'Noto Sans KR', sans-serif; color:var(--text); overflow:hidden }
+.g { font-family:Galmuri, 'Noto Sans KR'; }
+.shadow { text-shadow:0 6px 0 rgba(0,0,0,.85) }
+
+/* The listing picture */
+#page { position:relative; width:1080px; height:1920px; overflow:hidden;
+  background:radial-gradient(circle at 50% 18%, #3a0d12 0, #160709 45%, #07070a 100%); }
+#burst { position:absolute; inset:0 }
+#cap { position:absolute; top:96px; left:0; right:0; text-align:center; }
+#cap h1 { font-family:Galmuri; font-size:96px; line-height:1.18; color:var(--hype); letter-spacing:-1px;
+  text-shadow:0 8px 0 #000, 0 0 40px rgba(255,61,61,.55); white-space:pre-line }
+#cap p { margin-top:26px; font-size:40px; font-weight:700; color:var(--text); opacity:.9 }
+#phone { position:absolute; left:50%; top:560px; width:776px; height:1560px; margin-left:-388px;
+  border-radius:72px; background:#111; padding:20px; box-shadow:0 0 0 4px #2b2b33, 0 30px 80px rgba(0,0,0,.8), 0 0 120px rgba(255,61,61,.25); }
+#screen { width:736px; height:1520px; border-radius:54px; overflow:hidden; position:relative; background:var(--bg) }
+/* The app at 360x740 dp, drawn at 2x */
+#app { position:absolute; left:0; top:0; width:368px; height:760px; transform:scale(2); transform-origin:0 0; overflow:hidden; background:var(--bg) }
+.status { height:28px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:12px; font-weight:700; color:var(--text); position:relative; z-index:5 }
+.abs { position:absolute }
+.fill { position:absolute; inset:0 }
+.col { display:flex; flex-direction:column }
+.btn { height:60px; border-radius:16px; background:var(--accent); color:var(--on); display:flex; align-items:center; justify-content:center; font-family:Galmuri; font-size:20px }
+.obtn { height:52px; border-radius:26px; border:1px solid #6b6b78; display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--text) }
+.card { margin:24px; padding:24px; background:rgba(23,23,29,.96); border:2px solid rgba(255,225,77,.5); border-radius:24px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center }
+
+/* Feature graphic */
+#feature { position:relative; width:1024px; height:500px; overflow:hidden;
+  background:radial-gradient(circle at 24% 50%, #4a0f15 0, #1a0809 55%, #070709 100%); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="trophy.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const shot = q.get('shot') || '1';
+const root = document.getElementById('root');
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+/* ---------- shared drawing ---------- */
+
+// The red burst behind the rival on the icon.
+function burst(canvas, cx, cy, rays, color, alpha) {
+  const x = canvas.getContext('2d');
+  const R = Math.hypot(canvas.width, canvas.height);
+  x.save(); x.translate(cx, cy);
+  for (let i = 0; i < rays; i++) {
+    const a0 = 2 * Math.PI * i / rays, a1 = a0 + Math.PI / rays;
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, R);
+    g.addColorStop(0, `rgba(${color},${alpha})`); g.addColorStop(1, `rgba(${color},0)`);
+    x.fillStyle = g; x.beginPath(); x.moveTo(0, 0);
+    x.lineTo(R * Math.cos(a0), R * Math.sin(a0)); x.lineTo(R * Math.cos(a1), R * Math.sin(a1)); x.fill();
+  }
+  x.restore();
+}
+
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+// Shards as FxField throws them: squares, spun, the app's four colours.
+function shards(canvas, cx, cy, n, spread, seed) {
+  const x = canvas.getContext('2d'); const r = rng(seed);
+  const pal = ['#FFE14D', '#FF3D3D', '#3DDC84', '#FFFFFF'];
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, d = spread * (0.35 + r() * 0.75);
+    const px = cx + Math.cos(a) * d, py = cy + Math.sin(a) * d * 0.8 + d * 0.25;
+    const s = 5 + r() * 7;
+    x.save(); x.translate(px, py); x.rotate(r() * 3); x.globalAlpha = 0.55 + r() * 0.45;
+    x.fillStyle = pal[i % 4]; x.fillRect(-s / 2, -s / 2, s, s); x.restore();
+  }
+}
+
+function confetti(canvas, n, seed, top, bottom) {
+  const x = canvas.getContext('2d'); const r = rng(seed);
+  const pal = ['#FFE14D', '#FF3D3D', '#3DDC84', '#FFFFFF'];
+  for (let i = 0; i < n; i++) {
+    const px = r() * canvas.width, py = top + r() * (bottom - top), s = 6 + r() * 5;
+    x.save(); x.translate(px, py); x.rotate(r() * 3); x.globalAlpha = 0.6 + r() * 0.4;
+    x.fillStyle = pal[i % 4]; x.fillRect(-s / 2, -s / 2, s, s * 0.6); x.restore();
+  }
+}
+
+// A room and a body doing a pushup, side on, as the camera would see it from the floor, with the
+// app's skeleton drawn over it (SkeletonOverlay: tapered bones with a glow, white joints).
+function cameraScene(canvas, pose, accepted) {
+  const x = canvas.getContext('2d'); const W = canvas.width, H = canvas.height;
+  let g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#2b2e36'); g.addColorStop(0.62, '#3a3c43'); g.addColorStop(0.64, '#24252a'); g.addColorStop(1, '#141418');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // a window's light on the wall, a skirting board, floor boards
+  g = x.createLinearGradient(0, 90, 0, 380); g.addColorStop(0, 'rgba(255,240,210,.16)'); g.addColorStop(1, 'rgba(255,240,210,0)');
+  x.fillStyle = g; x.fillRect(220, 90, 120, 300);
+  x.fillStyle = '#1c1d22'; x.fillRect(0, H * 0.62, W, 6);
+  x.strokeStyle = 'rgba(255,255,255,.04)'; x.lineWidth = 1;
+  for (let i = -6; i < 12; i++) { x.beginPath(); x.moveTo(W / 2 + i * 14, H * 0.64); x.lineTo(W / 2 + i * 90, H); x.stroke(); }
+  // a mat
+  x.fillStyle = '#2d3a4f'; x.beginPath(); x.moveTo(40, 575); x.lineTo(340, 575); x.lineTo(368, 640); x.lineTo(10, 640); x.fill();
+
+  const P = pose;
+  // the body: dark, soft, under the skeleton
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  const limb = (pts, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+  limb([P.ear, P.sh, P.hip, P.knee, P.ank], 30, '#1a1b20');
+  limb([P.sh, P.el, P.wr], 17, '#1f2026');
+  limb([P.toe, P.ank], 12, '#1a1b20');
+  x.fillStyle = '#1d1e23'; x.beginPath(); x.arc(P.head[0], P.head[1], 16, 0, 7); x.fill();
+  // far arm, faint
+  limb([P.sh2, P.el2, P.wr2], 13, '#18191d');
+
+  const col = accepted ? '61,220,132' : '255,255,255';
+  const bones = [[P.sh, P.el, 7.5, 6], [P.el, P.wr, 6, 4.5], [P.sh, P.hip, 7, 6], [P.hip, P.knee, 6.5, 5.5], [P.knee, P.ank, 5.5, 4.5], [P.sh2, P.el2, 7.5, 6], [P.el2, P.wr2, 6, 4.5]];
+  const taper = (a, b, w1, w2, color) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+    x.fillStyle = color; x.beginPath();
+    x.moveTo(a[0] + nx * w1 / 2, a[1] + ny * w1 / 2); x.lineTo(b[0] + nx * w2 / 2, b[1] + ny * w2 / 2);
+    x.lineTo(b[0] - nx * w2 / 2, b[1] - ny * w2 / 2); x.lineTo(a[0] - nx * w1 / 2, a[1] - ny * w1 / 2); x.fill();
+    x.beginPath(); x.arc(a[0], a[1], w1 / 2, 0, 7); x.arc(b[0], b[1], w2 / 2, 0, 7); x.fill();
+  };
+  bones.forEach(([a, b, w1, w2], i) => {
+    const far = i >= 5 ? 0.45 : 1;
+    taper(a, b, w1 + 20, w2 + 20, `rgba(${col},${0.06 * far})`);
+    taper(a, b, w1 + 10, w2 + 10, `rgba(${col},${0.12 * far})`);
+    taper(a, b, w1, w2, `rgba(${col},${0.9 * far})`);
+  });
+  [P.sh, P.el, P.wr, P.hip, P.knee, P.ank, P.el2, P.wr2].forEach((j, i) => {
+    const far = i >= 6 ? 0.45 : 1;
+    x.fillStyle = `rgba(${col},${0.22 * far})`; x.beginPath(); x.arc(j[0], j[1], 9, 0, 7); x.fill();
+    x.fillStyle = `rgba(255,255,255,${0.92 * far})`; x.beginPath(); x.arc(j[0], j[1], 3.5, 0, 7); x.fill();
+  });
+  // the wash the HUD reads over
+  g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(0,0,0,.65)'); g.addColorStop(0.35, 'rgba(0,0,0,0)'); g.addColorStop(0.75, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+
+// Down at the bottom of a rep, and on the way up.
+const DOWN = { head: [62, 528], ear: [74, 530], sh: [100, 532], el: [76, 520], wr: [96, 590], hip: [205, 545], knee: [262, 556], ank: [318, 568], toe: [330, 592],
+  sh2: [108, 528], el2: [86, 512], wr2: [110, 586] };
+const UP = { head: [60, 468], ear: [74, 472], sh: [100, 482], el: [100, 536], wr: [98, 590], hip: [210, 518], knee: [266, 541], ank: [320, 566], toe: [332, 592],
+  sh2: [108, 478], el2: [110, 532], wr2: [112, 586] };
+
+/* ---------- the app's screens, in dp ---------- */
+
+const status = () => `<div class="status"><span>9:41</span><span>▮▮▮ ◔</span></div>`;
+
+function workout({ top, count, countColor, sub, chase, pose, accepted, shout, banner, edge, seed }) {
+  const app = h(`<div id="app">
+    <canvas class="fill" width="368" height="760"></canvas>
+    ${status()}
+    <div class="col abs" style="left:16px;right:16px;top:44px">
+      <div style="display:flex;align-items:center">
+        <div class="g shadow" style="flex:1;font-size:20px">${top}</div>
+        <div class="obtn" style="height:40px;padding:0 24px;font-size:14px;font-weight:500">끝내기</div>
+      </div>
+      <div class="g" style="text-align:center;font-size:128px;line-height:1.15;color:${countColor};text-shadow:0 6px 0 rgba(0,0,0,.85)">${count}</div>
+      ${sub ? `<div class="g shadow" style="text-align:center;font-size:18px;color:var(--dim)">${sub}</div>` : ''}
+      ${chase ? `<div class="g shadow" style="text-align:center;font-size:18px;color:var(--hot);margin-top:6px">${chase}</div>` : ''}
+    </div>
+    <canvas class="fill fx" width="368" height="760" style="pointer-events:none"></canvas>
+    ${shout ? `<div class="g abs" style="left:0;right:0;top:330px;text-align:center;font-size:54px;color:var(--hype);transform:rotate(-6deg) scale(1.08);text-shadow:0 6px 0 rgba(0,0,0,.85)">${shout}</div>` : ''}
+    ${banner ? `<div class="abs" style="left:0;right:0;top:318px;display:flex;justify-content:center"><div class="g" style="background:var(--hype);color:var(--on);font-size:24px;padding:10px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5)">${banner}</div></div>` : ''}
+    ${edge ? `<div class="fill" style="border:14px solid rgba(255,61,61,${edge})"></div>` : ''}
+  </div>`);
+  cameraScene(app.querySelector('canvas'), pose, accepted);
+  const fx = app.querySelector('.fx');
+  shards(fx, 184, 165, shout ? 46 : 22, shout ? 170 : 120, seed);
+  const c = fx.getContext('2d'); c.font = '40px Galmuri'; c.fillStyle = 'rgba(255,225,77,.8)'; c.fillText('+1', 222, 70);
+  return app;
+}
+
+function ranking() {
+  const rows = [['철벽가슴', 87], ['푸시업장인', 74], ['매일백개', 66], ['근육곰', 58], ['새벽운동러', 51], ['삼두근', 47], ['도전자', 41, true],
+    ['헬린이탈출', 38], ['가슴펌핑', 35], ['팔굽혀펴기왕', 33], ['하루한세트', 30], ['퇴근후푸시업', 28]];
+  const medal = (r) => r === 1 ? 'var(--gold)' : r === 2 ? 'var(--silver)' : r === 3 ? 'var(--bronze)' : 'var(--dim)';
+  return h(`<div id="app" class="col">
+    ${status()}
+    <div style="display:flex;align-items:center;padding:8px">
+      <div style="padding:10px 12px;color:var(--dim);font-size:14px;font-weight:500">‹ 뒤로</div>
+      <div style="font-size:22px;font-weight:700">랭킹</div>
+    </div>
+    <div style="display:flex;border-bottom:1px solid #2a2a32">
+      ${['한 번에', '10세트 합계', '누적'].map((t, i) => `<div style="flex:1;text-align:center;padding:14px 0 12px;font-size:16px;font-weight:500;color:${i ? 'var(--dim)' : 'var(--text)'};position:relative">${t}${i ? '' : '<div style="position:absolute;left:30%;right:30%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--text)"></div>'}</div>`).join('')}
+    </div>
+    <div class="col" style="flex:1;padding:0 16px;overflow:hidden">
+      ${rows.map(([n, s, me], i) => `<div style="display:flex;align-items:center;margin:3px 0;padding:14px 16px;border-radius:14px;background:${me ? 'var(--high)' : 'var(--surface)'}">
+        <div class="g" style="width:44px;font-size:20px;color:${medal(i + 1)}">${i + 1}</div>
+        <div style="flex:1;font-size:17px;color:${me ? 'var(--accent)' : 'var(--text)'}">${me ? n + ' (나)' : n}</div>
+        <div style="font-size:17px;font-weight:700">${s}개</div></div>`).join('')}
+    </div>
+    <div style="text-align:center;padding:16px;font-size:17px;font-weight:700;color:var(--accent);background:var(--bg);position:relative">내 순위 7위 · 41개</div>
+  </div>`);
+}
+
+function result() {
+  const app = h(`<div id="app">
+    <canvas class="fill" width="368" height="760"></canvas>
+    ${status()}
+    <div class="abs" style="left:0;right:0;top:110px">
+      <div class="card">
+        <div class="g" style="font-size:20px;color:var(--dim)">한 번에</div>
+        <div class="g" style="font-size:72px;line-height:1.1;color:var(--hype)">41개</div>
+        <div class="g" style="font-size:20px;color:var(--hot)">내 최고 기록이에요!</div>
+        <div style="height:10px"></div>
+        <div class="g" style="font-size:40px;color:var(--accent);transform:rotate(-4deg);margin:6px 0">전체 7위</div>
+        <div class="g" style="font-size:18px;color:var(--hype)">3계단 올라갔어요!</div>
+        <div style="font-size:16px;font-weight:700;color:var(--hot)">삼두근님까지 7개 남았어요</div>
+        <div style="height:22px"></div>
+        <div class="btn" style="width:100%">랭킹 보기</div>
+        <div style="height:8px"></div>
+        <div class="obtn" style="width:100%">홈으로</div>
+      </div>
+    </div>
+  </div>`);
+  const c = app.querySelector('canvas');
+  confetti(c, 90, 5, 20, 740);
+  return app;
+}
+
+function player() {
+  const app = h(`<div id="app" class="col">
+    ${status()}
+    <div style="padding:8px"><div style="padding:10px 12px;color:var(--dim);font-size:14px;font-weight:500">‹ 뒤로</div></div>
+    <div class="col" style="align-items:center;padding:0 24px">
+      <div class="g" style="font-size:34px">철벽가슴</div>
+      <div style="font-size:17px;font-weight:700;color:var(--gold)">전체 1위</div>
+      <canvas width="608" height="608" style="width:304px;height:304px;margin:8px 0"></canvas>
+      <div class="col" style="gap:8px;width:100%">
+        ${[['한 번에', 87, 1], ['10세트 합계', 612, 2], ['누적', 9840, 1]].map(([l, s, r]) => `<div style="display:flex;align-items:center;padding:14px 18px;border-radius:14px;background:var(--surface)">
+          <div style="flex:1;font-size:16px;color:var(--dim)">${l}</div>
+          <div style="font-size:18px;font-weight:700">${s}개</div>
+          <div style="padding-left:14px;font-size:16px;font-weight:700;color:${r === 1 ? 'var(--gold)' : 'var(--accent)'}">${r}위</div></div>`).join('')}
+      </div>
+    </div>
+  </div>`);
+  draw(app.querySelector('canvas'), 'GOLD', 11, 0.55, 1.3);
+  return app;
+}
+
+function home() {
+  return h(`<div id="app" class="col">
+    ${status()}
+    <div class="col" style="flex:1;padding:24px">
+      <div style="padding:8px 0;font-size:16px;color:var(--dim)">도전자님 · 닉네임 바꾸기</div>
+      <div class="g" style="font-size:40px;color:var(--hype);line-height:1.2">너 푸시업 잘해?</div>
+      <div style="font-size:18px;font-weight:700;color:var(--accent)">지금까지 1284개</div>
+      <div style="flex:1"></div>
+      ${[['한 번에 최대로', 41], ['10세트', 236]].map(([t, b], i) => `<div style="background:var(--accent);border-radius:24px;padding:28px 24px;${i ? 'margin-top:16px' : ''}">
+        <div class="g" style="font-size:30px;color:var(--on)">${t}</div>
+        <div style="font-size:16px;color:rgba(7,19,12,.7)">내 최고 ${b}개</div></div>`).join('')}
+      <div style="flex:1"></div>
+      <div style="height:60px;border-radius:16px;border:1px solid #6b6b78;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700">랭킹</div>
+    </div>
+  </div>`);
+}
+
+/* ---------- the six pictures and the feature graphic ---------- */
+
+const SHOTS = {
+  1: { title: '한 개마다\n터진다', sub: '카메라가 세고, 화면이 소리 질러요',
+       app: () => workout({ top: '한 번에 최대로', count: 20, countColor: 'var(--hype)', chase: '철벽가슴님까지 4개', pose: UP, accepted: true, shout: '미쳤다!', edge: 0.55, seed: 3 }) },
+  2: { title: '모두와\n개수로 붙자', sub: '한 번에 · 10세트 합계 · 누적 랭킹', app: ranking },
+  3: { title: '바로 위 사람을\n실시간 추격', sub: '제치는 순간 바로 알려줘요',
+       app: () => workout({ top: '3 / 10세트', count: 14, countColor: '#FFF6B0', sub: '지금까지 52개', chase: '푸시업장인님까지 6개', pose: DOWN, accepted: false, banner: '근육곰님 제쳤다!', seed: 9 }) },
+  4: { title: '끝나자마자\n내 순위 확인', sub: '기록은 바로 랭킹에 올라가요', app: result },
+  5: { title: '1등에겐\n금빛 트로피', sub: '랭킹에서 누르면 그 사람 트로피가 돌아요', app: player },
+  6: { title: '켜자마자\n바로 푸시업', sub: '닉네임 하나면 끝. 가입은 없어요', app: home },
+};
+
+async function main() {
+  await document.fonts.load('40px Galmuri', '너푸시업');
+  await document.fonts.load('700 16px "Noto Sans KR"', '랭킹');
+  await document.fonts.load('400 16px "Noto Sans KR"', '랭킹');
+  await document.fonts.load('900 16px "Noto Sans KR"', '랭킹');
+  await document.fonts.ready;
+
+  if (shot === 'feature') {
+    const f = h(`<div id="feature">
+      <canvas class="fill" width="1024" height="500"></canvas>
+      <img src="../../docs/store-assets/icon-512.png" class="abs" style="left:58px;top:70px;width:360px;height:360px;border-radius:80px;box-shadow:0 20px 60px rgba(0,0,0,.7)">
+      <div class="abs" style="left:470px;top:118px;right:30px">
+        <div class="g" style="font-size:66px;line-height:1.15;color:var(--hype);text-shadow:0 7px 0 #000, 0 0 30px rgba(255,61,61,.6)">너 푸시업<br>잘해?</div>
+        <div style="margin-top:22px;font-size:34px;font-weight:900;color:#fff">개수로 겨루는 랭킹</div>
+      </div>
+      <canvas class="abs trophy" width="400" height="400" style="right:-10px;bottom:-14px;width:200px;height:200px"></canvas>
+    </div>`);
+    root.appendChild(f);
+    const bg = f.querySelector('canvas');
+    burst(bg, 238, 250, 16, '255,61,61', 0.22);
+    shards(bg, 238, 250, 40, 330, 21);
+    draw(f.querySelector('.trophy'), 'GOLD', 11, 0.55, 1.3);
+  } else {
+    const s = SHOTS[shot];
+    const page = h(`<div id="page">
+      <canvas id="burst" width="1080" height="1920"></canvas>
+      <div id="cap"><h1>${s.title}</h1><p>${s.sub}</p></div>
+      <div id="phone"><div id="screen"></div></div>
+    </div>`);
+    root.appendChild(page);
+    burst(page.querySelector('#burst'), 540, 330, 18, '255,61,61', 0.2);
+    page.querySelector('#screen').appendChild(s.app());
+  }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  document.body.dataset.ready = '1';
+}
+main();
+</script>
+</body></html>
