@@ -40,6 +40,7 @@ import com.pushuprpg.app.R
 import com.pushuprpg.app.data.Board
 import com.pushuprpg.app.data.Player
 import com.pushuprpg.app.ui.theme.AppColors
+import com.pushuprpg.app.ui.theme.GameFont
 
 private sealed interface BoardState {
     data object Loading : BoardState
@@ -157,7 +158,7 @@ private fun RankRow(rank: Int, nickname: String, score: Int, mine: Boolean, onCl
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(rank.toString(), color = medal, fontSize = 18.sp, fontWeight = FontWeight.Black, modifier = Modifier.width(44.dp))
+        Text(rank.toString(), color = medal, fontSize = 20.sp, fontFamily = GameFont, modifier = Modifier.width(44.dp))
         Text(
             text = if (mine) stringResource(R.string.me_suffix, nickname) else nickname,
             color = if (mine) AppColors.Accent else AppColors.Text,

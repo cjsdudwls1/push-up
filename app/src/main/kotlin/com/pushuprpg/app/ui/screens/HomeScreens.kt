@@ -32,6 +32,7 @@ import com.pushuprpg.app.R
 import com.pushuprpg.app.data.Profile
 import com.pushuprpg.app.data.ProfileStore
 import com.pushuprpg.app.ui.theme.AppColors
+import com.pushuprpg.app.ui.theme.GameFont
 import com.pushuprpg.core.workout.WorkoutMode
 
 /** The first screen, and the one the home's name opens: a nickname for the ranking. */
@@ -77,7 +78,7 @@ fun HomeScreen(
             fontSize = 16.sp,
             modifier = Modifier.clickable(onClick = onEditNickname).padding(vertical = 8.dp),
         )
-        Text(stringResource(R.string.app_name), color = AppColors.Text, fontSize = 36.sp, fontWeight = FontWeight.Black)
+        Text(stringResource(R.string.app_name), color = AppColors.Hype, fontSize = 40.sp, fontFamily = GameFont)
         Text(stringResource(R.string.lifetime, profile.lifetimeReps), color = AppColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.weight(1f))
         ModeButton(stringResource(R.string.mode_max), stringResource(R.string.my_best, profile.bestSet)) {
@@ -104,7 +105,7 @@ private fun ModeButton(title: String, sub: String, onClick: () -> Unit) {
             .padding(horizontal = 24.dp, vertical = 28.dp),
         horizontalAlignment = Alignment.Start,
     ) {
-        Text(title, color = AppColors.OnAccent, fontSize = 28.sp, fontWeight = FontWeight.Black)
+        Text(title, color = AppColors.OnAccent, fontSize = 30.sp, fontFamily = GameFont)
         Text(sub, color = AppColors.OnAccent.copy(alpha = 0.7f), fontSize = 16.sp)
     }
 }

@@ -39,6 +39,7 @@ import com.pushuprpg.app.data.Board
 import com.pushuprpg.app.data.Player
 import com.pushuprpg.app.ui.components.Trophy
 import com.pushuprpg.app.ui.theme.AppColors
+import com.pushuprpg.app.ui.theme.GameFont
 import com.pushuprpg.core.ranking.TrophyTier
 
 private sealed interface PlayerState {
@@ -86,7 +87,7 @@ private fun PlayerPage(player: Player) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(player.nickname, color = AppColors.Text, fontSize = 32.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+        Text(player.nickname, color = AppColors.Text, fontSize = 34.sp, fontFamily = GameFont, textAlign = TextAlign.Center)
         Text(
             text = when (tier) {
                 TrophyTier.GOLD -> stringResource(R.string.title_gold)

@@ -2,9 +2,12 @@
 
 **Start with `docs/STATUS.md`**: what is shipped, what waits on whom, and the owner's open requests.
 
-**The app was cut down to pushups and a shared ranking** (2026-12-02, by the owner's decision, to
-make money by aiming at one thing): 닉네임 → 홈 (한 번에 최대로 / 10세트) → 운동 → 랭킹 (한 번에 / 10세트
-합계 / 누적) → a player's page with a turning trophy. Everything else — the cat, the shop, the gifts,
+**The app is 너 푸시업 잘해?: pushups and a shared ranking** (2026-12-02/03, by the owner's decision,
+to make money by aiming at one thing): 닉네임 → 홈 (한 번에 최대로 / 10세트) → 운동 → 랭킹 (한 번에 / 10세트
+합계 / 누적) → a player's page with a turning trophy. It goes out as an update of 고양이 지켜줘 (same
+package). The run is meant to feel like a game and be 통쾌: the count punches, shards fly, shouts slam in
+at 5/10/20/30/50/100 (`Hype`), and the board's next person up is chased live (`Rivals`). The icon is a
+rival in a sweatband sneering at you (`tools/pixel_icon.py`). Everything else — the cat, the shop, the gifts,
 the ads, the pixel look, the other movements on screen — was taken out; it is in git history before
 this change (the last commit with it is `b3e7320`). The detector still knows five movements; the app
 uses only the pushup.
@@ -13,7 +16,7 @@ uses only the pushup.
 
 - `core/` — pure Kotlin/JVM. Rep detection and calibration (`detect/`), the session rules
   (`workout/PushupWorkout`: a set ends 10 s after its last rep, ten sets rest a minute between them),
-  the trophy's tier (`ranking/`). **No Android imports, ever.**
+  the trophy's tier, the live chase and the shouts (`ranking/`). **No Android imports, ever.**
 - `app/` — Android. CameraX, MediaPipe, Compose, DataStore. No database of its own.
 - `supabase/schema.sql` — the shared ranking. One row per phone; the app reads the `leaderboard`
   view and writes through `submit_scores`, which only ever raises a number. There is no server of
@@ -21,8 +24,8 @@ uses only the pushup.
 
 ## The ranking
 
-The build reads `pushup.supabaseUrl` / `pushup.supabaseKey` (gradle properties, e.g.
-`~/.gradle/gradle.properties`) or `SUPABASE_URL` / `SUPABASE_KEY` (environment). Without them the app
+The build reads `pushup.supabaseUrl` / `pushup.supabaseKey` (in the repo's `gradle.properties`: the
+publishable key is public by design) or `SUPABASE_URL` / `SUPABASE_KEY` (environment). Without them the app
 works offline and says the ranking is not connected. The key is the project's public anon /
 publishable key, never the service key. Each phone has a secret `device_id` (written with) and a
 public `player_id` (shown and linked); the board never exposes the first. Cheating is not checked,
@@ -51,8 +54,8 @@ constantly. `./gradlew :core:test` does *not* work without the Android SDK.
 Run `check-resources.sh` before every push that touches `strings.xml`.
 
 A merge to `claude/pushup-rpg-app-2xnr4o` ships: CI signs it and puts it on Play's internal track
-(`docs/RELEASE.md`). **This cut-down app has not been merged there** — it would replace the cat game
-for everyone who has it. Whether it goes out as an update or as a new app is the owner's decision.
+(`docs/RELEASE.md`), and a `v*` tag sends it to production. Reword `distribution/whatsnew/whatsnew-ko-KR`
+with any change a tester would notice.
 
 ## Rules that are load-bearing
 

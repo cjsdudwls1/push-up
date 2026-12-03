@@ -3,11 +3,11 @@
   Korean is the default locale. Voice is 해요체: an encouraging training partner. 실패 is never said.
 -->
 <resources>
-    <string name="app_name">푸시업 랭킹</string>
+    <string name="app_name">너 푸시업 잘해?</string>
 
     <!-- Nickname -->
     <string name="nickname_title">닉네임을 정해 주세요</string>
-    <string name="nickname_body">랭킹에 이 이름으로 올라가요. 나중에 바꿀 수 있어요.</string>
+    <string name="nickname_body">랭킹에 이 이름으로 올라가요. 다들 이 이름을 보고 덤벼요. 나중에 바꿀 수 있어요.</string>
     <string name="nickname_hint">12자까지</string>
     <string name="nickname_done">시작하기</string>
 
@@ -44,6 +44,18 @@
     <string name="retry">다시 해 보기</string>
     <string name="error_camera">카메라를 열 수 없어요. 다른 앱이 쓰고 있는지 확인해 주세요.</string>
     <string name="error_model">동작 인식이 아직 시작되지 않았어요.</string>
+    <string name="chase">%1$s님까지 %2$d개</string>
+    <string name="fx_passed">%1$s님 제쳤다!</string>
+    <string name="fx_new_best">내 최고 기록 돌파!</string>
+    <string name="hype_good">좋아!</string>
+    <string name="hype_fire">불붙었다!</string>
+    <string name="hype_crazy">미쳤다!</string>
+    <string name="hype_monster">괴물이다!</string>
+    <string name="hype_legend">전설이다!</string>
+    <string name="hype_human">사람 맞아?</string>
+    <string name="result_climbed">%1$d계단 올라갔어요!</string>
+    <string name="result_next">%1$s님까지 %2$d개 남았어요</string>
+    <string name="result_top">1위예요! 다들 당신을 쫓고 있어요</string>
 
     <!-- Ranking -->
     <string name="back">‹ 뒤로</string>

@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>개인정보처리방침 — 고양이 지켜줘</title>
-<meta name="description" content="고양이 지켜줘 개인정보처리방침. 카메라 영상은 저장되지도 전송되지도 않습니다.">
+<title>개인정보처리방침 — 너 푸시업 잘해?</title>
+<meta name="description" content="너 푸시업 잘해? 개인정보처리방침. 카메라 영상은 저장되지도 전송되지도 않습니다. 랭킹에는 닉네임과 개수만 올라갑니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cjsdudwls1.github.io/push-up/privacy.html">
 <meta name="theme-color" content="#07080c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="wordmark" href="./">고양이 <span>지켜줘</span></a>
+    <a class="wordmark" href="./">너 푸시업 <span>잘해?</span></a>
     <nav>
       <a href="./">홈</a>
       <a href="terms.html">이용약관</a>
@@ -26,172 +26,72 @@
 <div class="legal wrap">
 
 <h1>개인정보처리방침</h1>
-<p class="updated">시행일: 2026년 11월 17일 · 최종 수정일: 2026년 11월 10일</p>
+<p class="updated">시행일: 2026년 12월 3일 · 최종 수정일: 2026년 12월 3일</p>
 
 <div class="callout">
   <p><strong>가장 중요한 것 하나.</strong> 카메라 영상은 저장되지 않고 어디로도 전송되지 않습니다.
-  동작 인식은 전부 이용자의 기기 안에서만 처리되며, 촬영된 화면이나 그로부터 추출된 관절 좌표는
-  앱 밖으로 나가지 않습니다.</p>
+  동작 인식은 전부 이용자의 기기 안에서만 처리됩니다. 랭킹 서버로 가는 것은 이용자가 정한 닉네임과
+  푸시업 개수, 그리고 앱이 무작위로 만든 식별 번호뿐입니다.</p>
 </div>
 
 <p>
-  고양이 지켜줘(이하 "앱")는 이용자의 개인정보를 소중히 다루며,
-  「개인정보 보호법」 등 관련 법령을 준수합니다. 이 방침은 앱이 어떤 정보를 어떤 목적으로 처리하고,
-  무엇을 처리하지 <em>않는지</em>를 설명합니다.
+  너 푸시업 잘해?(이하 "앱")는 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을
+  준수합니다. 이 방침은 앱이 어떤 정보를 어떤 목적으로 처리하고, 무엇을 처리하지 <em>않는지</em>를 설명합니다.
 </p>
 
 <h2>1. 앱은 계정을 만들지 않습니다</h2>
 <p>
-  앱은 회원가입을 요구하지 않습니다. 이름, 이메일 주소, 전화번호, 생년월일, 성별, 주소,
-  신체 사진 등 이용자를 직접 식별할 수 있는 정보를 수집하지 않습니다.
-  이용자와 연락할 수 있는 수단을 보유하고 있지 않습니다.
+  앱은 회원가입을 요구하지 않습니다. 실명, 이메일 주소, 전화번호, 생년월일, 성별, 주소, 사진 등
+  이용자를 직접 식별할 수 있는 정보를 수집하지 않습니다. 랭킹에 쓰는 닉네임은 이용자가 자유롭게 정하며,
+  실명을 쓰지 않기를 권장합니다.
 </p>
 
 <h2>2. 카메라와 동작 인식</h2>
-<h3>수집하지 않는 것</h3>
 <ul>
-  <li>카메라로 촬영된 이미지 또는 영상 — 저장하지 않으며 전송하지 않습니다.</li>
-  <li>동작 인식으로 추출된 관절 좌표(스켈레톤 데이터) — 화면에 표시된 뒤 폐기되며, 저장하지 않습니다.</li>
-  <li>배경에 촬영된 공간, 사물, 다른 사람에 대한 어떠한 정보도 처리하지 않습니다.</li>
+  <li>카메라로 촬영된 이미지와 영상은 저장하지 않으며 전송하지 않습니다.</li>
+  <li>동작 인식으로 추출된 관절 좌표는 화면에 표시되고 개수를 센 뒤 폐기되며, 저장하거나 전송하지 않습니다.</li>
+  <li>카메라 프레임은 기기 안에서 Google의 온디바이스 자세 인식 모델(MediaPipe Pose Landmarker)로 처리됩니다.
+      모델은 앱에 포함되어 있어 인식 과정에서 네트워크 통신이 일어나지 않습니다.</li>
+  <li>카메라 권한은 푸시업 동작을 인식하는 용도로만 사용됩니다.</li>
 </ul>
-<h3>테스트용 빌드의 동작 기록</h3>
-<p>
-  Google Play로 배포되는 앱에는 이 기능이 없습니다. 개발 중 시험을 위해 따로 배포하는 테스트용 빌드에서만,
-  이용자가 설정에서 "동작 기록 남기기"를 직접 켠 경우에 가장 최근 운동 한 번의 관절 좌표를 기기 메모리에
-  보관합니다. 이미지나 영상은 포함되지 않습니다. 이 기록은 이용자가 "보내기"를 누르고 보낼 곳을 직접 고른
-  경우에만 기기 밖으로 나가며, 앱이 스스로 전송하는 일은 없습니다. 다음 운동을 시작하거나 앱을 종료하면
-  사라집니다.
-</p>
-<h3>처리 방식</h3>
-<p>
-  카메라 프레임은 기기 안에서 Google의 온디바이스 자세 인식 모델(MediaPipe Pose Landmarker)로
-  처리됩니다. 모델 파일은 앱 설치 파일에 포함되어 있으며, 인식 과정에서 네트워크 통신이 발생하지 않습니다.
-  비행기 모드에서도 운동이 정상적으로 동작하는 이유입니다.
-</p>
-<p>
-  카메라 권한은 운동 동작을 인식하기 위한 용도로만 사용됩니다. 운동과, 앱을 처음 열었을 때 하는
-  튜토리얼은 카메라 권한이 있어야 할 수 있으며, 튜토리얼을 마치거나 건너뛴 뒤에는 권한을 거부해도
-  기록, 설정 등 앱의 다른 화면은 그대로 이용할 수 있습니다.
-</p>
 
 <h2>3. 기기에 저장되는 정보</h2>
-<p>
-  다음 정보는 이용자의 기기 내부 저장소에 기록되며, 앱이 외부로 전송하지 않습니다.
-  앱을 삭제하면 기기에서 함께 삭제됩니다. 다만 아래 "Android 백업"에 적은 대로, 이용자가 켜 둔
-  기기 백업에는 포함될 수 있습니다.
-</p>
 <div class="table-scroll">
 <table>
   <tr><th>항목</th><th>내용</th><th>목적</th></tr>
-  <tr>
-    <td>운동 기록</td>
-    <td>운동 시작 시각, 소요 시간, 운동 종류, 개수, 한 세트 최고 개수, 깊게 한 횟수, 한 번에 10세트 이상 했는지, 동작 신뢰도 점수</td>
-    <td>기록 화면, 연속 운동 일수, 칼로리·최고 기록·선물 계산</td>
-  </tr>
-  <tr>
-    <td>진행 상태</td>
-    <td>누적 개수, 운동별 최고 점수, 연속 일수, 이미 본 선물, 츄르, 오늘 본 광고 횟수와 처음 쓴 날</td>
-    <td>게임 진행 유지</td>
-  </tr>
-  <tr>
-    <td>설정</td>
-    <td>마지막에 고른 운동, 화면 테마, 소리·진동·음성·배경 음악, 쉬는 시간, 고양이 이름·털 색·입힌 선물 등</td>
-    <td>선택한 설정 유지</td>
-  </tr>
+  <tr><td>닉네임</td><td>이용자가 정한 이름(12자 이내)</td><td>랭킹 표시</td></tr>
+  <tr><td>기록</td><td>한 번에 한 최고 개수, 10세트 합계 최고 기록, 지금까지 한 총 개수</td><td>홈 화면 표시, 랭킹 등록</td></tr>
+  <tr><td>식별 번호</td><td>앱이 처음 실행될 때 무작위로 만든 번호(기기 번호·광고 ID와 무관), 랭킹 서버가 준 공개 번호</td><td>랭킹에서 같은 이용자의 기록을 이어 붙이기</td></tr>
 </table>
 </div>
 <p>
-  예전 버전(던전이 있던 때)이 기록한 레벨, 경험치, 직업, 난이도, 깊이 보정값과 던전 기록의 던전 번호·클리어
-  여부·획득 경험치는 기기에 그대로 남아 있을 수 있지만, 앱은 더 이상 이 값들을 쓰지 않습니다. 앱을 삭제하면
-  함께 삭제됩니다.
-</p>
-<h3>Android 백업</h3>
-<p>
-  이용자가 기기에서 Google 계정 백업을 켜 두었다면, Android가 위 정보를 이용자 본인의
-  Google 계정 백업에 함께 저장할 수 있습니다. 새 휴대폰으로 데이터를 옮길 때도 함께 옮겨집니다.
-  앱을 다시 설치하거나 휴대폰을 바꿔도 기록이 이어지게 하려는 것입니다. 이 백업은 Google이 이용자의 계정에
-  보관하며, 앱 개발자는 볼 수 없습니다.
-</p>
-<p>
-  백업을 원하지 않으면 기기 설정의 백업 메뉴(예: 설정 → Google → 백업)에서 끌 수 있습니다.
-  메뉴 이름과 위치는 기기마다 다를 수 있습니다.
+  앱을 삭제하면 기기에서 함께 삭제됩니다. 이용자가 Google 계정 백업을 켜 두었다면 Android가 이 정보를
+  이용자 본인의 백업에 포함할 수 있으며, 기기 설정의 백업 메뉴에서 끌 수 있습니다.
 </p>
 
-<h2>4. 외부로 전송되는 정보</h2>
+<h2>4. 랭킹 서버로 전송되는 정보</h2>
 <p>
-  앱은 오류 원인 파악과 기능 개선을 위해 아래 정보를 처리위탁 업체를 통해 전송합니다.
-  <strong>여기에 사진, 영상, 관절 좌표는 포함되지 않습니다.</strong>
-</p>
-
-<h3>4-1. 오류 보고 (Firebase Crashlytics)</h3>
-<ul>
-  <li>앱이 비정상 종료된 시점의 호출 스택과 오류 메시지</li>
-  <li>기기 모델명, 운영체제 버전, 앱 버전, 사용 가능한 메모리·저장공간</li>
-  <li>오류가 났을 때 하고 있던 운동 종류(예: 푸쉬업)</li>
-  <li>Crashlytics가 자동 생성하는 설치 식별자(앱을 삭제하면 소멸하며, 이용자 본인을 식별하지 않습니다)</li>
-</ul>
-
-<h3>4-2. 이용 통계 (Firebase Analytics)</h3>
-<p>앱은 아래 이벤트와 값을 전송합니다. 그 밖에는 표 아래에 적은, Google Analytics가 스스로 기록하는
-항목뿐입니다.</p>
-<div class="table-scroll">
-<table>
-  <tr><th>이벤트</th><th>함께 전송되는 값</th></tr>
-  <tr><td>온보딩 시작</td><td>없음</td></tr>
-  <tr><td>카메라 권한 응답</td><td>허용 여부</td></tr>
-  <tr><td>튜토리얼 시작</td><td>없음</td></tr>
-  <tr><td>튜토리얼 완료</td><td>개수, 소요 시간, 끝난 방식(천장이 내려옴·뒤로 가기·앱 닫힘), 깊이가 모자라 세지 않은 횟수</td></tr>
-  <tr><td>튜토리얼 건너뛰기</td><td>없음</td></tr>
-  <tr><td>트래킹 끊김</td><td>끊긴 원인, 그 세트에서 몇 번째 개수에서 끊겼는지, 준비 자세가 잡힌 뒤였는지</td></tr>
-  <tr><td>한 판(세트 여러 개) 종료</td><td>운동 종류, 플레이한 세트 수, 개수, 점수, 플레이한 시간, 한 번에 10세트 이상 했는지, 동작 신뢰도 점수, 준비 자세가 잡혔는지, 트래킹이 끊긴 횟수와 다시 잡힌 횟수, 끊겨 있던 시간</td></tr>
-  <tr><td>연속 일수 유지</td><td>연속 일수</td></tr>
-</table>
-</div>
-<p>Google Analytics는 앱이 따로 보내지 않아도 다음을 자동으로 기록합니다.</p>
-<ul>
-  <li>이벤트: 첫 실행, 사용 세션 시작, 앱을 쓴 시간, 화면 보기, 앱 업데이트·삭제, 운영체제 업데이트,
-      앱 데이터 삭제, 앱 비정상 종료</li>
-  <li>모든 이벤트에 붙는 값: 앱 인스턴스 ID(앱을 다시 설치하면 새로 만들어집니다), 기기 모델과 종류,
-      운영체제와 앱 버전, 언어, 첫 실행 시각, IP 주소로 추정한 대략적인 위치(국가·도시 수준.
-      IP 주소 자체는 저장되지 않습니다)</li>
-</ul>
-<p>
-  이는 이용자를 특정하지 않는 통계 목적의 값입니다. 앱은 Google Analytics의 광고 식별자 수집을 꺼 두었습니다.
-  광고 식별자는 아래 4-3의 광고에만 쓰입니다.
-</p>
-<p>
-  트래킹 끊김 이벤트를 수집하는 이유는 분명합니다. 개발 환경에 없는 기기에서 인식이 잘 안 될 때,
-  그 사실을 알 수 있는 유일한 방법이기 때문입니다.
-</p>
-
-<h3>4-3. 광고 (Google AdMob)</h3>
-<p>
-  앱은 꾸미기 상점과 운동 끝 화면의 보상형 광고, 운동을 마치고 홈으로 돌아올 때의 전면 광고, 기록 화면의 배너 광고를
-  표시합니다. 광고를 고르고 표시하고 부정 클릭을 막기 위해 Google 모바일 광고 SDK가 다음 정보를 Google로 전송합니다.
-  운동 기록과 카메라 영상, 관절 좌표는 광고에 쓰이지 않습니다.
+  다른 이용자와 기록을 겨루는 랭킹을 위해, 운동을 마칠 때와 랭킹 화면을 열 때 아래 정보를 랭킹 서버로 보냅니다.
+  <strong>사진, 영상, 관절 좌표, 위치 정보는 포함되지 않습니다.</strong>
 </p>
 <ul>
-  <li>Android 광고 ID(기기 설정에서 재설정하거나 삭제할 수 있습니다)와 앱 세트 ID</li>
-  <li>IP 주소로 추정한 대략적인 위치, 기기 모델, 운영체제와 앱 버전, 언어</li>
-  <li>광고 표시·클릭 등 광고와의 상호작용, 광고 SDK의 진단 정보</li>
+  <li>닉네임</li>
+  <li>한 번에 한 최고 개수, 10세트 합계 최고 기록, 지금까지 한 총 개수, 각 기록이 갱신된 시각</li>
+  <li>앱이 무작위로 만든 식별 번호(기록을 올리는 데만 쓰이며 다른 이용자에게 보이지 않습니다)</li>
 </ul>
 <p>
-  동의가 필요한 지역에서는 광고를 불러오기 전에 Google의 동의 화면으로 이용자의 선택을 묻습니다.
+  닉네임, 기록, 순위, 그리고 랭킹 서버가 만든 공개 번호는 <strong>앱을 쓰는 모든 이용자에게 공개됩니다</strong>.
+  이것이 랭킹의 목적입니다. 통신 과정에서 서버 운영사가 접속 IP 주소를 보안 목적의 접속 기록으로 처리할 수 있습니다.
 </p>
 
-<h2>5. 처리위탁</h2>
+<h2>5. 처리위탁과 국외 이전</h2>
 <div class="table-scroll">
 <table>
   <tr><th>수탁자</th><th>위탁 업무</th><th>관련 방침</th></tr>
   <tr>
-    <td>Google LLC (Firebase)</td>
-    <td>오류 보고, 이용 통계</td>
-    <td><a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase 개인정보 보호</a></td>
-  </tr>
-  <tr>
-    <td>Google LLC (AdMob)</td>
-    <td>광고 표시와 측정</td>
-    <td><a href="https://policies.google.com/technologies/ads" rel="noopener">Google 광고 정책</a></td>
+    <td>Supabase, Inc.</td>
+    <td>랭킹 데이터베이스 운영(4항의 정보 저장)</td>
+    <td><a href="https://supabase.com/privacy" rel="noopener">Supabase 개인정보 보호</a></td>
   </tr>
   <tr>
     <td>Google LLC (Google Play)</td>
@@ -201,67 +101,53 @@
 </table>
 </div>
 <p>
-  위 업무 수행 과정에서 정보가 Google이 운영하는 국외 서버에 저장될 수 있습니다.
-  이전되는 항목과 목적은 위 4항에 기재된 범위와 같으며, Google은 해당 서비스 제공 기간 동안 이를 보유합니다.
-  이용자는 기기 설정 또는 앱 삭제를 통해 이전을 거부할 수 있으나, 이 경우 오류 원인 파악이 어려워질 수 있습니다.
-  광고 식별자의 이전은 8항의 방법으로 막을 수 있습니다.
+  4항의 정보는 Supabase가 운영하는 클라우드 서버에 저장되며, 이 서버는 국외에 있을 수 있습니다.
+  이전되는 항목과 목적은 4항과 같고, 운동을 마치거나 랭킹 화면을 열 때 인터넷으로 전송됩니다.
+  이전을 원하지 않으면 랭킹을 쓰지 않거나 아래 8항의 방법으로 삭제를 요청할 수 있습니다.
+  이 경우 기록은 기기에만 남습니다.
 </p>
 
 <h2>6. 제3자 제공</h2>
 <p>
-  앱은 이용자의 정보를 제3자에게 판매하지 않습니다. 광고를 위해 4-3에 적은 정보가 Google에 전송되는 것 외에는,
-  운동 기록을 포함한 어떤 정보도 광고 목적으로 제공하지 않습니다.
+  앱은 이용자의 정보를 판매하거나 광고 목적으로 제공하지 않습니다. 앱에는 광고와 이용 통계 수집 기능이 없습니다.
   법령에 따라 수사기관의 적법한 요구가 있는 경우에만 예외적으로 제공될 수 있습니다.
 </p>
 
 <h2>7. 보유 기간과 파기</h2>
 <ul>
-  <li><strong>기기 내 정보</strong>: 앱을 삭제하면 기기에서 즉시 함께 삭제됩니다. 앱 개발자가 운영하는 서버는 없습니다.
-      Android 백업에 들어간 사본은 이용자의 Google 계정 백업 설정에 따라 보관되고 삭제됩니다(3항).</li>
-  <li><strong>오류 보고</strong>: Crashlytics 기본 정책에 따라 최대 90일 보관 후 삭제됩니다.</li>
-  <li><strong>이용 통계</strong>: Google Analytics 설정에 따라 최대 14개월 보관 후 삭제됩니다.</li>
-  <li><strong>광고</strong>: Google의 정책에 따라 보관되고 삭제됩니다. 앱 개발자는 개별 이용자의 광고 데이터를 받지 않습니다.</li>
+  <li><strong>기기 내 정보</strong>: 앱을 삭제하면 즉시 함께 삭제됩니다.</li>
+  <li><strong>랭킹 정보</strong>: 랭킹 서비스를 운영하는 동안 보관하며, 이용자가 삭제를 요청하거나 서비스가 끝나면 지체 없이 삭제합니다.
+      앱을 삭제하는 것만으로는 랭킹 서버의 기록이 지워지지 않습니다.</li>
 </ul>
 
 <h2>8. 이용자의 권리</h2>
-<p>다음과 같은 방법으로 권리를 행사할 수 있습니다.</p>
 <ul>
   <li><strong>카메라 사용 중단</strong>: 시스템 설정에서 앱의 카메라 권한을 언제든지 회수할 수 있습니다.</li>
-  <li><strong>기록 삭제</strong>: 앱을 삭제하면 기기에 저장된 모든 운동 기록과 진행 상태가 삭제됩니다.
-      시스템 설정의 저장공간 화면에서 앱 데이터만 삭제하는 것도 가능합니다. Android 백업에 들어간
-      사본은 기기 설정의 백업 메뉴나 Google 계정의 백업 관리에서 지울 수 있습니다.</li>
-  <li><strong>통계 수집 중단</strong>: 앱을 삭제하면 이후 어떠한 이벤트도 전송되지 않습니다.</li>
-  <li><strong>맞춤 광고 거부</strong>: 기기 설정의 Google 광고 메뉴에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
-      메뉴 이름과 위치는 기기마다 다를 수 있습니다. 동의가 필요한 지역에서는 앱의 설정 → 광고 개인정보 옵션에서
-      선택을 바꿀 수 있습니다. 거부해도 광고는 나올 수 있지만 맞춤 광고가 아닙니다.</li>
-  <li><strong>열람·정정·삭제 요구</strong>: 아래 연락처로 요청하실 수 있습니다. 다만 앱은 이용자를
-      식별할 수 있는 정보를 보유하고 있지 않으므로, 특정 개인의 통계 기록을 찾아 삭제하는 것은
-      기술적으로 불가능할 수 있습니다. 이 경우 그 사유를 회신드립니다.</li>
+  <li><strong>닉네임 변경</strong>: 앱의 홈 화면에서 닉네임을 누르면 바꿀 수 있고, 다음 기록 전송 때 랭킹에도 반영됩니다.</li>
+  <li><strong>랭킹 기록 삭제</strong>: 아래 연락처로 닉네임과 함께 요청하시면 랭킹 서버에서 해당 기록을 삭제합니다.
+      계정이 없어 본인 확인이 어려우므로, 필요한 경우 앱 화면 캡처 등 확인 자료를 요청할 수 있습니다.</li>
+  <li><strong>기기 내 기록 삭제</strong>: 앱을 삭제하거나 시스템 설정에서 앱 데이터를 삭제하면 됩니다.</li>
 </ul>
 
 <h2>9. 아동의 개인정보</h2>
 <p>
-  앱은 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만임을 알게 된 경우 관련 정보를
-  처리하지 않습니다. 앱은 연령 정보를 수집하지 않습니다.
+  앱은 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만임을 알게 된 경우 관련 정보를 삭제합니다.
+  앱은 연령 정보를 수집하지 않습니다.
 </p>
 
 <h2>10. 안전성 확보 조치</h2>
 <p>
-  앱은 개인을 식별할 수 있는 정보를 수집하지 않는 것을 가장 근본적인 보호 조치로 삼습니다.
-  외부로 전송되는 정보는 모두 HTTPS로 암호화되어 전송됩니다.
+  랭킹 서버로 가는 정보는 모두 HTTPS로 암호화되어 전송됩니다. 서버의 데이터베이스는 앱이 직접 읽거나 고칠 수 없게 막혀 있고,
+  앱은 공개용 순위표를 읽거나 자기 기록을 올리는 것만 할 수 있습니다. 기록을 올리는 데 쓰는 식별 번호는 공개되지 않습니다.
 </p>
 
 <h2 id="contact">11. 개인정보 보호책임자 및 연락처</h2>
-<p>
-  개인정보 처리에 관한 문의, 불만, 피해 구제는 아래로 연락해 주시기 바랍니다.
-</p>
+<p>개인정보 처리에 관한 문의, 삭제 요청, 불만, 피해 구제는 아래로 연락해 주시기 바랍니다.</p>
 <ul>
-  <li>개인정보 보호책임자: 고양이 지켜줘 개발자</li>
+  <li>개인정보 보호책임자: 너 푸시업 잘해? 개발자</li>
   <li>이메일: <a href="mailto:cjsdudwls1357@gmail.com">cjsdudwls1357@gmail.com</a></li>
 </ul>
-<p>
-  개인정보 침해에 대한 신고나 상담이 필요한 경우 아래 기관에 문의하실 수 있습니다.
-</p>
+<p>개인정보 침해에 대한 신고나 상담이 필요한 경우 아래 기관에 문의하실 수 있습니다.</p>
 <ul>
   <li>개인정보침해 신고센터 — <a href="https://privacy.kisa.or.kr" rel="noopener">privacy.kisa.or.kr</a> / 국번 없이 118</li>
   <li>개인정보 분쟁조정위원회 — <a href="https://www.kopico.go.kr" rel="noopener">kopico.go.kr</a> / 1833-6972</li>
@@ -269,54 +155,24 @@
 
 <h2>12. 방침의 변경</h2>
 <p>
-  이 방침이 변경되는 경우 변경 내용과 시행일을 이 페이지에 게시합니다.
-  이용자에게 불리한 변경이 있는 경우 시행 7일 전부터 공지합니다.
+  이 방침이 변경되는 경우 변경 내용과 시행일을 이 페이지에 게시합니다. 이용자에게 불리한 변경이 있는 경우
+  시행 7일 전부터 공지합니다. 이전 방침(고양이 지켜줘 시절)은 이 방침으로 대체되었습니다.
 </p>
 
 <h2 id="en">English summary</h2>
+<p>This is a courtesy translation. The Korean text above governs.</p>
 <p>
-  This is a courtesy translation. The Korean text above governs.
+  <strong>너 푸시업 잘해? does not record or transmit camera footage.</strong> Pose detection runs on the device
+  with a bundled model; no frames and no joint coordinates leave the phone. There are no accounts, no ads and no
+  analytics.
 </p>
 <p>
-  <strong>고양이 지켜줘 does not record or transmit camera footage.</strong> Pose detection runs
-  entirely on the device using an on-device model bundled with the app; no frames and no extracted
-  joint coordinates ever leave the phone. (A separately distributed test build, not the Play
-  release, can keep the joint coordinates of the latest workout in memory when the user turns that
-  on, and they leave the device only if the user taps send and chooses where.)
-</p>
-<p>
-  The app has no accounts and collects no directly identifying information — no name, email,
-  phone number, date of birth, or photographs. Workout history, progress and settings
-  are stored in the device's local storage, are not sent anywhere by the app, and are deleted from
-  the device when the app is uninstalled. If the user has Android's backup to their Google account
-  turned on, Android may include them in that backup, and a transfer to a new phone carries them
-  along; backup can be turned off in the device's settings.
-</p>
-<p>
-  The app itself sends two things off the device. Firebase Crashlytics receives crash stack traces with device
-  model, OS version, app version and the movement being tracked (retained up to 90 days). Firebase Analytics receives the
-  specific product events listed in section 4-2 — onboarding, camera permission outcome, tutorial
-  start, completion or skip, the end of a session (with how often tracking lost the user), tracking
-  loss and streak length
-  — together with what Google Analytics records on its own: first open, sessions, engagement time,
-  screen views, app updates and removals, OS updates, data clears and crashes, each with an app
-  instance identifier, device model, OS and app version,
-  language, first-open time and a coarse location derived from the IP address (retained up to 14
-  months). Advertising ID collection is turned off in Analytics. Neither includes images, video, or pose data.
-</p>
-<p>
-  The app is free, has no in-app purchases and shows ads through Google AdMob: rewarded ads in the
-  shop and at the end of a session, an interstitial on returning home after a session, and a banner on
-  the records screen. To serve them, Google's Mobile Ads SDK sends Google the Android advertising ID,
-  app set ID, a coarse location derived from the IP address, device and app details, ad interactions
-  and SDK diagnostics. Workout data, camera footage and pose data are not used for ads. The advertising
-  ID can be reset or deleted in the device's settings, and where consent is required the choice can be
-  changed in the app's settings. Data is not sold.
-</p>
-<p>
-  To exercise your rights, revoke the camera permission in system settings, clear app data, or
-  uninstall the app — each takes effect immediately. For requests or questions, use the contact
-  address in section 11.
+  For the shared ranking the app sends a server operated by Supabase, Inc. (which may be outside Korea) the
+  nickname the user chose, their best single set, best ten-set total and lifetime pushup count with the times they
+  were set, and a random identifier the app generated on first launch. The nickname, the numbers, the ranks and a
+  public player number are visible to every user of the app; the random identifier is not. The server operator may
+  process the connecting IP address for security logs. Ranking data is kept while the service runs; to have it
+  deleted, email the address above with the nickname. Data kept on the phone is deleted when the app is uninstalled.
 </p>
 
 </div>
@@ -328,7 +184,7 @@
       <a href="terms.html">이용약관</a>
       <a href="https://github.com/cjsdudwls1/push-up">GitHub</a>
     </div>
-    <div>© 2026 고양이 지켜줘</div>
+    <div>© 2026 너 푸시업 잘해?</div>
   </div>
 </footer>
 

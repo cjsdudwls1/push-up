@@ -4,6 +4,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import com.pushuprpg.app.R
 
 /** One dark look for the whole app: black, white, and one accent for what to tap. */
 object AppColors {
@@ -18,6 +21,8 @@ object AppColors {
     val Silver = Color(0xFFD6DCE4)
     val Bronze = Color(0xFFE09A62)
     val Scrim = Color(0xB3000000)
+    val Hot = Color(0xFFFF3D3D)
+    val Hype = Color(0xFFFFE14D)
 }
 
 private val scheme = darkColorScheme(
@@ -35,3 +40,6 @@ private val scheme = darkColorScheme(
 fun PushupTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, content = content)
 }
+
+/** The pixel face for the big numbers and the shouts: the game's voice. Galmuri11 Bold (OFL). */
+val GameFont = FontFamily(Font(R.font.galmuri11_bold))
