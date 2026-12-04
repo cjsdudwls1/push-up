@@ -23,7 +23,7 @@ fi
 if [ ! -s "$here/cache/side.jpg" ] || ! file "$here/cache/side.jpg" | grep -q JPEG; then
   mkdir -p "$here/cache"
   curl -sfL -A "image-fetch/1.0" -o "$here/cache/side.jpg" \
-    "https://upload.wikimedia.org/wikipedia/commons/3/38/Girl_doing_push-ups_from_the_side.jpg"
+    "https://commons.wikimedia.org/w/thumb.php?width=1200&f=Girl_doing_push-ups_from_the_side.jpg"
   file "$here/cache/side.jpg" | grep -q JPEG || { echo "Commons did not send the photo; try again in a minute." >&2; exit 1; }
 fi
 mkdir -p "$repo/docs/store-assets/screenshots"

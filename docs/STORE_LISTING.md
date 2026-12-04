@@ -53,6 +53,9 @@ launcher label under the icon is `너 푸시업 잘해?` (`app_name`) — a subt
 `docs/store-assets/icon-512.png` is written by `tools/pixel_icon.py` with the launcher icon. The
 feature graphic and the six phone screenshots are drawn by `tools/store/render.sh` from
 `tools/store/index.html`: each screen is copied from the app's composables in dp, with its colours,
-strings and fonts, and the camera picture is a drawn room and body. Change a screen there when the app's
-screen changes.
+strings and fonts. The first three screenshots and the feature graphic are built on a real photo,
+"Girl doing push-ups from the side" by PTPioneer (Wikimedia Commons, CC BY 2.0,
+https://creativecommons.org/licenses/by/2.0/), with the run screen composited over it; the credit is
+printed on each of those pictures and must stay. The skeleton on it is what the app's own pose model
+finds on that photo (`tools/store/side-pose.js`). Change a screen there when the app's screen changes.
 `.github/workflows/listing.yml` uploads whatever is there when it changes on the install branch.
