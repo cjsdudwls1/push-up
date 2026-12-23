@@ -1,6 +1,9 @@
 package com.pushuprpg.app.pose
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import androidx.camera.core.ImageProxy
 import com.google.mediapipe.framework.image.BitmapImageBuilder
@@ -80,11 +83,31 @@ class PoseLandmarkerSource(
 
     fun setup(preferGpu: Boolean = true): Unit = synchronized(setupLock) {
         close()
-        if (preferGpu && !gpuFailedOnFrame.get() && tryCreate(Delegate.GPU)) return
+        if (preferGpu && !gpuFailedOnFrame.get() && !crashedInNativeCode() && tryCreate(Delegate.GPU)) return
         // A GPU delegate can fail at creation on plenty of real devices — driver bugs, an OEM
         // OpenCL stub, a headless emulator. Falling back is normal operation, not an error path.
         if (!tryCreate(Delegate.CPU)) {
             onError("pose landmarker unavailable")
+        }
+    }
+
+    /**
+     * Whether the app was lately taken down by a crash in native code.
+     *
+     * A GPU driver can crash the whole process, which no catch here ever sees, and trying the GPU
+     * again would crash every run the same way. The pose model is the app's heavy native code, so
+     * after such a crash it runs on the CPU for as long as Android remembers the exit.
+     */
+    private fun crashedInNativeCode(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
+        return try {
+            context.getSystemService(ActivityManager::class.java)
+                .getHistoricalProcessExitReasons(null, 0, 0)
+                .any { it.reason == ApplicationExitInfo.REASON_CRASH_NATIVE }
+                .also { if (it) Log.w(TAG, "native crash on record; pose landmarker goes to the CPU") }
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "exit reasons unavailable", e)
+            false
         }
     }
 
